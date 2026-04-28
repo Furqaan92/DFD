@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DFD — DeepFake Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-text">DFD</span>
+            </div>
+            <div class="navbar-menu">
+                <a href="#product" class="nav-link active">DFD</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#analysis-output" class="nav-link">Live Output</a>
+                <a href="#use-cases" class="nav-link">Use Cases</a>
+                <a href="#credits" class="nav-link">Credits</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section" id="product">
+        <div class="hero-container">
+            <!-- Left Content -->
+            <div class="hero-left">
+                <h1 class="hero-title">DFD</h1>
+                <h2 class="hero-subtitle">DeepFake Detector</h2>
+                <p class="hero-description">
+                    Upload a video or image and get a quick authenticity estimate. DFD samples frames, detects the largest face, and aggregates results into a single score.
+                </p>
+                
+                <!-- Upload Area -->
+                <div class="upload-box" id="uploadBox">
+                    <input type="file" id="fileInput" accept="video/mp4,video/quicktime,video/x-msvideo,video/x-matroska,video/x-flv,.mp4,.avi,.mov,.mkv,.flv,.wmv,image/png,image/jpeg,.png,.jpg,.jpeg" hidden>
+                    <p class="upload-text">Drop a video or image here or click to upload — MP4/AVI/MOV/MKV/FLV/WMV or PNG/JPEG</p>
+                </div>
+                <div class="action-row">
+                    <button type="button" id="startAnalysisBtn" class="analyze-btn" disabled>Start Analysis</button>
+                    <button type="button" id="resetBtn" class="reset-btn" disabled>Reset</button>
+                </div>
+                <div id="resultContainer" class="result-container"></div>
+
+                <p class="terms-text">
+                    By uploading, you agree to our <a href="#" class="terms-link">Terms of Service</a>.
+                </p>
+            </div>
+
+            <!-- Right Content - Preview -->
+            <div class="hero-right">
+                <div class="preview-card" id="previewCard">
+                    <div class="preview-header">
+                        <div class="preview-badge">Video Preview</div>
+                        <div class="preview-meta" id="previewMeta">Drop a file to preview it here</div>
+                    </div>
+                    <div class="preview-body">
+                        <video id="previewVideo" class="preview-media" controls playsinline hidden></video>
+                        <img id="previewImage" class="preview-media" alt="Preview" hidden />
+                        <div id="previewPlaceholder" class="preview-placeholder">
+                            Your uploaded video/image will appear here.
+                        </div>
+                    </div>
+                    <div class="preview-footer">
+                        Tip: clearer face and less blur = better results.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Sections -->
+    <div class="content-section" id="how-it-works">
+        <div class="content-container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-text">
+                DFD runs a simple four-step pipeline designed for quick checks in a browser.
+            </p>
+            <div class="cards">
+                <div class="card">
+                    <h3 class="card-title">1) Upload</h3>
+                    <p class="card-text">Choose a video or image from your device and send it to the Flask backend.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">2) Face Detection</h3>
+                    <p class="card-text">The app finds the largest visible face and crops it for model input.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">3) Inference + Score</h3>
+                    <p class="card-text">Sampled frames are analyzed and combined into one authenticity score.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section" id="analysis-output">
+        <div class="content-container">
+            <h2 class="section-title">Live Output</h2>
+            <p class="section-text">
+                During video inference, DFD prints sampled frame scores in the terminal so you can inspect how each frame contributes to the final result.
+            </p>
+            <p class="section-text">Shows sampled frame index and per-frame authenticity.</p>
+            <p class="section-text">Uses configurable sample count and frame interval.</p>
+            <p class="section-text">Returns aggregated score + confidence in the UI.</p>
+
+            <h3 class="subsection-title with-gap">Model & Limits</h3>
+            <p class="section-text">DFD uses pretrained deepfake weights for quick deployment, but results depend heavily on input quality and domain match.</p>
+            <p class="section-text">Best on clear, front-facing faces with normal lighting.</p>
+            <p class="section-text">Less reliable on tiny faces, fast motion, and heavy compression.</p>
+            <p class="section-text">Use as an indicator, not legal proof.</p>
+        </div>
+    </div>
+
+    <div class="content-section" id="use-cases">
+        <div class="content-container">
+            <h2 class="section-title">Use Cases</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3 class="card-title">Student demos</h3>
+                    <p class="card-text">Show a complete AI pipeline from upload to inference to score visualization.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Social media checks</h3>
+                    <p class="card-text">Quickly screen suspicious clips before sharing or trusting them.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Model experimentation</h3>
+                    <p class="card-text">Swap detector weights and compare behavior without changing the UI.</p>
+                </div>
+            </div>
+
+            <h3 class="subsection-title with-gap">Roadmap</h3>
+            <p class="section-text">Improve face tracking consistency across video frames.</p>
+            <p class="section-text">Add batch upload and exportable analysis reports.</p>
+            <p class="section-text">Support optional micro fine-tuning for domain adaptation.</p>
+        </div>
+    </div>
+
+
+    <div class="content-section" id="credits">
+        <div class="content-container">
+            <h2 class="section-title">Credits</h2>
+            <p class="section-text">
+                This project uses open-source MesoNet architecture and pretrained weights from the authors' public release, integrated into a custom Flask web app and inference pipeline.
+            </p>
+            <ul class="bullets">
+                <li>MesoNet (Afchar et al., WIFS 2018)</li>
+                <li>Implementation stack: Flask, TensorFlow/Keras, OpenCV</li>
+                <li>Custom work: UI, backend API, frame sampling, aggregation, terminal frame logs</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
