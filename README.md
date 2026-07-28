@@ -1,8 +1,5 @@
 # DFD
-You can paste this directly into your root `README.md`:
 
-```markdown
-# DFD — DeepFake Detector (Flask + MesoNet)
 
 A lightweight web app that analyzes uploaded **videos** and **images** for likely deepfake manipulation using a MesoNet-style model pipeline.
 
@@ -29,9 +26,8 @@ dp1/
     index.html            # UI template
   static/
     css/style.css         # Styling
-    js/script.js          # Frontend upload + response handling
+    js/script.js          # Frontend upload + response handling 
 ```
-
 ## How It Works
 
 1. User uploads a file from the web page.
@@ -61,7 +57,7 @@ conda activate tensorflow_gpuenv
 
 # install deps
 pip install tensorflow flask opencv-python numpy
-```
+
 
 ## Run Locally
 
@@ -115,7 +111,7 @@ python -c "import cv2; print('opencv-python', cv2.__version__)"
 python -c "import numpy as np; print('numpy', np.__version__)"
 ```
 
-## Open-Source Credits
+## Credits
 
 This project builds on open-source tools and ideas:
 
@@ -131,4 +127,4 @@ This tool provides a probabilistic signal, not a definitive forensic verdict.
 Use outputs as an aid, and combine with additional verification steps for high-stakes decisions.
 ```
 
-Also, I checked your repo listing and `dp1` currently does **not** show a `README.md`, which is why copying from there wasn’t possible in GitHub right now ([repo](https://github.com/Furqaan92/DFD), [dp1 folder](https://github.com/Furqaan92/DFD/tree/main/dp1)).
+
